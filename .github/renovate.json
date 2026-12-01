@@ -1,5 +1,93 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["github>technologiestiftung/renovate-config"],
-	"baseBranchPatterns": ["staging"]
+	"extends": ["config:best-practices", ":semanticCommits"],
+	"baseBranchPatterns": ["staging"],
+	"timezone": "Europe/Berlin",
+	"schedule": ["before 7am on the first day of the month"],
+	"minimumReleaseAge": "14 days",
+	"prConcurrentLimit": 8,
+	"packageRules": [
+		{
+			"description": "All patch updates in one PR, merged into staging by Renovate once the CI workflow is green",
+			"matchUpdateTypes": ["patch"],
+			"groupName": "patch",
+			"automerge": true,
+			"platformAutomerge": false
+		},
+		{
+			"description": "Minor updates as one PR per package (monorepos stay grouped), never automerged",
+			"matchUpdateTypes": ["minor"],
+			"automerge": false,
+			"platformAutomerge": false
+		},
+		{
+			"description": "Majors only after approval in the Dependency Dashboard, never automerged",
+			"matchUpdateTypes": ["major"],
+			"dependencyDashboardApproval": true,
+			"automerge": false
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": [
+				"eslint",
+				"@eslint/**",
+				"eslint-plugin-*",
+				"eslint-config-prettier"
+			],
+			"groupName": "eslint"
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": ["prettier", "prettier-plugin-*"],
+			"groupName": "prettier"
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": ["tailwindcss", "@tailwindcss/**", "tw-animate-css"],
+			"groupName": "tailwind"
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": ["typescript"],
+			"groupName": "typescript"
+		},
+		{
+			"description": "React types must match the React major",
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": [
+				"react",
+				"react-dom",
+				"@types/react",
+				"@types/react-dom"
+			],
+			"groupName": "react"
+		},
+		{
+			"description": "ol-mapbox-style majors follow ol majors (peer dependency)",
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": ["ol", "ol-mapbox-style"],
+			"groupName": "openlayers"
+		},
+		{
+			"description": "Word export stack is used together in one code path",
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": [
+				"docxtemplater",
+				"docxtemplater-image-module-free",
+				"pizzip"
+			],
+			"groupName": "docxtemplater"
+		},
+		{
+			"description": "Node runtime (.nvmrc) and its types move together",
+			"matchUpdateTypes": ["major"],
+			"matchPackageNames": ["node", "@types/node"],
+			"groupName": "node"
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"matchManagers": ["github-actions"],
+			"groupName": "github actions"
+		}
+	]
 }

@@ -10,13 +10,15 @@
 				"docs",
 				"ticket",
 				"feat",
+				"feat!",
 				"fix",
 				"perf",
 				"refactor",
 				"revert",
 				"style",
 				"ally",
-				"debug"
+				"debug",
+				"content"
 			]
 		]
 	}
