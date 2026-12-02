@@ -56,7 +56,7 @@
 		"@svgr/webpack": "^8.1.0",
 		"@tailwindcss/postcss": "^4",
 		"@types/geojson": "^7946.0.16",
-		"@types/node": "^24.0.0",
+		"@types/node": "^24.13.4",
 		"@types/react": "^19",
 		"@types/react-dom": "^19",
 		"@types/shpjs": "^3.4.7",
