@@ -15,7 +15,7 @@ export const FeatureTooltip: FC<FeatureTooltipProps> = ({
 		<div className="FeatureTooltip-root bg-background w-[409px] shadow-lg">
 			<div className="border-muted flex h-8 w-full items-center justify-between border-b pl-2">
 				<h3 className="text-sm font-semibold">
-					Attribute dieser Region / Blockteilfläche
+					Attribute dieser Blockteilfläche:
 				</h3>
 				<button
 					type="button"
