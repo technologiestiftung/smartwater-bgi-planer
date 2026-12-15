@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/technologiestiftung/smartwater-bgi-planer/compare/v1.0.0...v1.1.0) (2026-12-15)
+
+
+### Features
+
+* update content ([2806370](https://github.com/technologiestiftung/smartwater-bgi-planer/commit/2806370fb81c129de100e6dd80b9a87450352cad))
+
 # 1.0.0 (2026-12-01)
 
 ### Bug Fixes
