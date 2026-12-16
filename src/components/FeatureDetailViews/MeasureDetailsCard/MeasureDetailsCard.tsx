@@ -70,7 +70,7 @@ export const MeasureDetailsCard: FC<MeasureDetailsCardProps> = ({
 		? connectedAreas.find((ca) => ca.usedByMeasureId === measure.id)?.id
 		: undefined;
 
-	const previousStyleRef = useRef<StyleLike | undefined>(undefined);
+	const previousStyleRef = useRef<StyleLike | null | undefined>(undefined);
 
 	useEffect(() => {
 		if (!map || !relatedConnectedAreaId) return;
