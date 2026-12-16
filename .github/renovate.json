@@ -16,8 +16,19 @@
 			"platformAutomerge": false
 		},
 		{
-			"description": "Minor updates as one PR per package (monorepos stay grouped), never automerged",
+			"description": "Low-risk minors in one PR, never automerged",
 			"matchUpdateTypes": ["minor"],
+			"excludePackageNames": [
+				"next",
+				"eslint-config-next",
+				"ol",
+				"ol-mapbox-style",
+				"zustand",
+				"docxtemplater",
+				"docxtemplater-image-module-free",
+				"pizzip"
+			],
+			"groupName": "minor",
 			"automerge": false,
 			"platformAutomerge": false
 		},
