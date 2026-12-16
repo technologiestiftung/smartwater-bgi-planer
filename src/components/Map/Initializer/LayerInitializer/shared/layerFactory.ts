@@ -5,6 +5,7 @@ import {
 } from "@/lib/helpers/ol";
 import { LayerService, ManagedLayer } from "@/store/layers/types";
 import { applyStyle } from "ol-mapbox-style";
+import Feature from "ol/Feature";
 import { xhr } from "ol/featureloader";
 import GeoJSON from "ol/format/GeoJSON";
 import { Layer } from "ol/layer";
@@ -206,13 +207,13 @@ const createWFSLayer = (
 					dataProjection,
 				)}&featureProjection=${encodeURIComponent(featureProjection)}`;
 			},
-			new GeoJSON({
+			new GeoJSON<Feature>({
 				dataProjection: dataProjection,
 				featureProjection: featureProjection,
 			}),
 		);
 
-		const vectorSource: VectorSource = new VectorSource({
+		const vectorSource: VectorSource<Feature> = new VectorSource<Feature>({
 			// OL marks an extent as loaded even when the request fails; unmark it so it gets refetched
 			loader: function (extent, resolution, projection, success, failure) {
 				loadXhr.call(this, extent, resolution, projection, success, () => {
@@ -288,8 +289,8 @@ const createGeoJSONLayer = (
 		const featureProjection =
 			helpers.config?.portalConfig.map.mapView.epsg || "EPSG:25833";
 
-		const vectorSource = new VectorSource({
-			format: new GeoJSON({
+		const vectorSource = new VectorSource<Feature>({
+			format: new GeoJSON<Feature>({
 				dataProjection: dataProjection,
 				featureProjection: featureProjection,
 			}),
