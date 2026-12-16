@@ -18,19 +18,19 @@
 		{
 			"description": "Low-risk minors in one PR, never automerged",
 			"matchUpdateTypes": ["minor"],
-			"excludePackageNames": [
-				"next",
-				"eslint-config-next",
-				"ol",
-				"ol-mapbox-style",
-				"zustand",
-				"docxtemplater",
-				"docxtemplater-image-module-free",
-				"pizzip"
-			],
 			"groupName": "minor",
 			"automerge": false,
-			"platformAutomerge": false
+			"platformAutomerge": false,
+			"matchPackageNames": [
+				"!next",
+				"!eslint-config-next",
+				"!ol",
+				"!ol-mapbox-style",
+				"!zustand",
+				"!docxtemplater",
+				"!docxtemplater-image-module-free",
+				"!pizzip"
+			]
 		},
 		{
 			"description": "Majors only after approval in the Dependency Dashboard, never automerged",
